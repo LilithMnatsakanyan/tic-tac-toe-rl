@@ -1,3 +1,5 @@
+# Python 3.11
 flask
 flask-cors
 numpy
+matplotlib  # only for the training plot
