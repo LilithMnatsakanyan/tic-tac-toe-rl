@@ -16,7 +16,7 @@ rl_player.load_policy()
 @app.route('/set_symbol', methods=['POST'])
 def set_symbol():
     data = request.get_json()
-    symbol = data['symbol']  # 1 կամ -1
+    symbol = data['symbol']  # 1 or -1
     rl_player.set_symbol(symbol)
     rl_player.load_policy()
     return jsonify({"message": "Policy loaded."})
