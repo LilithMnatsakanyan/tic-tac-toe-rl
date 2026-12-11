@@ -1,62 +1,22 @@
-# **Reinforcement Learning: Tic Tac Toe**  
+# Reinforcement Learning: Tic Tac Toe
 
 This project applies **Reinforcement Learning (RL)** to train an agent that plays **Tic Tac Toe** by learning from experience. It features both a **Python-based RL implementation** and a **web-based environment** (HTML, CSS, JavaScript) for interaction.  
 
-
 ---
 
-## **📂 Project Structure**  
+## Running it
 
-```
-tic-tac-toe-rl/
-│── src/                    # RL core implementation
-│   ├── tic-tac-toe.py      # Main game logic
-│   ├── judge.py            # Evaluates game states
-│   ├── state.py            # Defines board representation
-│   ├── player.py           # Player logic (RL and heuristic)
-│   ├── policy_first.bin    # Policies for first player
-│   ├── policy_second.bin   # Policies for first second player
-│   ├── index.html          # Game UI
-│   ├── styles.css          # Styling
-│   ├── script.js           # Frontend game logic
-│   ├── app.py              # Runs the web-based agent
-│   ├── requirements.txt    # Dependencies
-│── README.md               # Project documentation
-```
+Run everything from this folder (`tic-tac-toe/`) after installing the repository's `requirements.txt`.
 
----
-
-## **🚀 Getting Started**  
-
-### 1️⃣ **Clone the Repository**  
+**Play in the browser.** Start the backend, then open `index.html` in a browser:
 ```sh
-git clone https://github.com/LilithMnatsakanyan/tic-tac-toe.git  
-cd tic-tac-toe
+python app.py
 ```
+The page sends moves to `http://127.0.0.1:5000`; the agent loads its trained values from `policy_first.bin` and `policy_second.bin`.
 
-### 2️⃣ **Install Dependencies**  
+**Play in the console:**
 ```sh
-pip install -r requirements.txt  
-```
-
-### 3️⃣ **Train the RL Agent**  
-```sh
-python src/tic-tac-toe.py  
-```
-
-### 4️⃣ **Play the Game**  
-
-You can play Tic Tac Toe in two ways:  
-
-✅ **Web-based interface** (Recommended):  
-```sh
-python app.py  
-```
-Then open `index.html` in your browser to play against the AI.  
-
-✅ **Console-based interface** (Using keyboard letters for a 3×3 grid):  
-```sh
-python src/tic-tac-toe.py  
+python tic_tac_toe.py
 ```
 Use the following keys to place `X` or `O`:  
 ```
@@ -70,11 +30,12 @@ For example, pressing `q` places a move in the **top-left** corner, and `d` plac
 
 ---
 
-## **📌 How the AI Learns**  
+## How the AI Learns
 
 - **Self-Play Training**: The agent improves by playing against itself.  
 - **State-Value Learning**: Assigns values to board positions based on past results.  
-- **Policy Updates**: Uses different strategies for first and second players.  
-- **Judging System**: `judge.py` evaluates game outcomes for training.   
+- **Separate policies**: the first and second player each learn their own value table (`policy_first.bin`, `policy_second.bin`).  
+- **Judging System**: `judge.py` evaluates game outcomes for training.
 
----
+## Training
+Training is self-play between two agents with ε = 0.01. It is commented out in the `__main__` block of `tic_tac_toe.py`; uncomment `train(epochs=int(1e5))` to retrain. It overwrites the two policy files and plots both agents' win rates.
