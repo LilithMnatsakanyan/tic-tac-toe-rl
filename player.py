@@ -164,7 +164,7 @@ class RLPlayer:
             actions.append((self.state_value_estimations[hash_value], position))
 
         # Select randomly from one of the actions with equal values
-        np.random.shuffle(actions) #???
+        np.random.shuffle(actions)
 
         # Sort the actions in descending order according to the state value estimations
         actions.sort(key=lambda a: a[0], reverse=True)
